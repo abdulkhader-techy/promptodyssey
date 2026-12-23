@@ -1,0 +1,109 @@
+/* --- ADMIN WRAPPER --- */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- SIDEBAR --- */
+.admin-sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(0,0,0,0.05);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar-brand {
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+    margin-bottom: 50px;
+    padding-left: 15px;
+}
+
+.brand-tag {
+    color: var(--accent);
+    font-size: 0.7rem;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.nav-links {
+    flex-grow: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+    background: rgba(99, 102, 241, 0.05);
+    color: var(--accent);
+}
+
+.nav-item.active {
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+}
+
+.nav-icon {
+    font-size: 1.1rem;
+}
+
+/* --- EXIT BUTTON --- */
+.exit-admin {
+    padding: 14px 18px;
+    text-decoration: none;
+    color: #ef4444;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 30px;
+}
+
+/* --- MAIN CONTENT LAYOUT --- */
+.admin-main {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.admin-top-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.hud-path { font-size: 0.7rem; font-weight: 900; color: #94a3b8; letter-spacing: 2px; }
+.active-path { color: var(--accent); }
+
+.status-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px #22c55e;
+}

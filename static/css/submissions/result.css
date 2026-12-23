@@ -1,0 +1,106 @@
+/* --- LAYOUT --- */
+.result-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- HERO SECTION --- */
+.result-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+.result-hero h1 { font-size: 3.5rem; letter-spacing: -2px; margin-top: 10px; }
+.hero-meta { display: flex; gap: 12px; margin-top: 15px; }
+.badge { padding: 6px 14px; border-radius: 50px; font-size: 0.75rem; font-weight: 800; }
+.diff-hard { background: #fee2e2; color: #ef4444; }
+.timestamp { background: rgba(0,0,0,0.05); color: #64748b; }
+
+.xp-earned-glow {
+    background: #0f172a;
+    color: white;
+    padding: 20px 40px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
+}
+.xp-earned-glow .label { display: block; font-size: 0.7rem; letter-spacing: 2px; opacity: 0.6; margin-bottom: 5px; }
+.xp-earned-glow .value { font-size: 2rem; font-weight: 900; color: #6366f1; }
+
+/* --- BENTO GRID --- */
+.result-bento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+}
+
+.bento-item {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid white;
+    border-radius: 32px;
+    padding: 30px;
+}
+
+/* Score Summary */
+.score-summary-card { grid-column: span 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.score-radial { width: 160px; margin-bottom: 20px; }
+.percentage { font-size: 0.6rem; font-weight: 900; fill: #ca88ff; text-anchor: middle; }
+.sub-score { font-size: 0.3rem; fill: #94a3b8; text-anchor: middle; }
+.circle { stroke: #6366f1; stroke-width: 2.8; stroke-linecap: round; animation: progress 1.2s ease-out forwards; }
+.circle-bg { stroke: #f1f5f9; stroke-width: 2.8; }
+@keyframes progress { 0% { stroke-dasharray: 0 100; } }
+
+/* Criteria Breakdown */
+.criteria-card { grid-column: span 2; }
+.criteria-item { margin-top: 18px; }
+.criteria-info { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
+.progress-bar-bg { background: #f1f5f9; height: 8px; border-radius: 10px; overflow: hidden; }
+.progress-fill { background: var(--primary-gradient); height: 100%; border-radius: 10px; }
+
+/* Feedback Split */
+.feedback-highlights { grid-column: span 3; display: flex; gap: 40px; }
+.feedback-col { flex: 1; }
+.feedback-col label { font-weight: 900; color: #6366f1; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 15px; display: block; }
+.feedback-col ul { list-style: none; }
+.feedback-col ul li { margin-bottom: 12px; padding-left: 20px; position: relative; font-size: 0.95rem; }
+.strengths li::before { content: '✓'; position: absolute; left: 0; color: #22c55e; font-weight: 900; }
+.improvements li::before { content: '→'; position: absolute; left: 0; color: #fbbf24; font-weight: 900; }
+
+/* Mentor Card */
+.mentor-card { grid-column: span 1; background: #0f172a; color: white; border: none; }
+.mentor-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.mentor-avatar { width: 40px; height: 40px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.8rem; }
+.mentor-text { font-style: italic; color: #cbd5e1; line-height: 1.8; font-size: 0.9rem; }
+
+/* Prompt Card */
+.prompt-card { grid-column: span 2; }
+.prompt-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.prompt-display { background: #f8fafc; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; font-family: 'Fira Code', monospace; font-size: 0.9rem; }
+
+/* Actions */
+.result-actions { margin-top: 40px; display: flex; justify-content: center; gap: 20px; }
+
+.copy-btn{
+  padding: 6px;
+  border-radius: 7px;
+  background: #0f172a;
+  color: #cbd5e1;
+  transition: all 0.3s ease-in-out;
+}
+
+.copy-btn:hover{
+  background-color: #192746;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .result-bento-grid { grid-template-columns: 1fr; }
+    .score-summary-card, .criteria-card, .feedback-highlights, .mentor-card, .prompt-card { grid-column: span 1; }
+    .feedback-highlights { flex-direction: column; }
+}

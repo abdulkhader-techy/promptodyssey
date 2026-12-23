@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Debrief | Prompt Odyssey</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Challenges/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/submissions/result.css' %}">
+</head>
+<body>
+
+    {% if messages %}
+    <div class="toast-container">
+        {% for message in messages %}
+            <div class="toast-alert {{ message.tags }}">
+                <span class="toast-icon">🚀</span>
+                <span class="toast-text">{{ message }}</span>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+
+<div class="aurora-bg"></div>
+<div class="aurora-bg-2"></div>
+
+<div class="result-page-container">
+
+    <!-- ================= HEADER ================= -->
+    <header class="result-hero">
+        <div class="hero-left">
+            <nav class="breadcrumb">
+                ARENA / RESULT / <span class="id">#{{ submission.id }}</span>
+            </nav>
+
+            <h1>{{ submission.challenge.title }}</h1>
+
+            <div class="hero-meta">
+                <span class="badge diff-{{ submission.challenge.difficulty|lower }}">
+                    {{ submission.challenge.difficulty|upper }}
+                </span>
+                <span class="badge timestamp">
+                    Executed: {{ submission.created_at|date:"M d, H:i" }}
+                </span>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="xp-earned-glow">
+                <span class="label">XP EARNED</span>
+                <span class="value">+{{ submission.challenge.xp_reward }}</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= GRID ================= -->
+    <div class="result-bento-grid">
+
+        <!-- ===== SCORE SUMMARY ===== -->
+        <div class="bento-item score-summary-card">
+            <div class="score-radial">
+                <svg viewBox="0 0 36 36" class="circular-chart indigo">
+                    <path class="circle-bg"
+                        d="M18 2.0845
+                           a 15.9155 15.9155 0 0 1 0 31.831
+                           a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle"
+                        stroke-dasharray="{{ submission.score|floatformat:0 }}, 100"
+                        d="M18 2.0845
+                           a 15.9155 15.9155 0 0 1 0 31.831
+                           a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage">
+                        {{ submission.score }}
+                    </text>
+                    <text x="18" y="26" class="sub-score">/ 50</text>
+                </svg>
+            </div>
+
+            <div class="score-label-box">
+                <h2 class="status-text high">Submission Evaluated</h2>
+                <p>Your prompt has been analyzed by the AI mentor.</p>
+            </div>
+        </div>
+
+        <!-- ===== CRITERIA BREAKDOWN ===== -->
+        <div class="bento-item criteria-card">
+            <h3>Technical Analysis</h3>
+
+            {% if criteria_results %}
+            <div class="criteria-list">
+                {% for criteria in criteria_results %}
+                <div class="criteria-item">
+                    <div class="criteria-info">
+                        <span>{{ criteria.name }}</span>
+                        <span class="val">{{ criteria.score }}/10</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-fill" style="width: {{ criteria.percentage }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="muted">Detailed criteria breakdown coming soon.</p>
+            {% endif %}
+        </div>
+
+        <!-- ===== STRENGTHS & IMPROVEMENTS ===== -->
+        <div class="bento-item feedback-highlights">
+            <div class="feedback-col strengths">
+                <label>What You Did Well</label>
+                <ul>
+                    {% for item in strengths %}
+                        <li>{{ item }}</li>
+                    {% empty %}
+                        <li>No major strengths identified.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="feedback-divider"></div>
+
+            <div class="feedback-col improvements">
+                <label>How You Can Improve</label>
+                <ul>
+                    {% for item in improvements %}
+                        <li>{{ item }}</li>
+                    {% empty %}
+                        <li>No improvement suggestions available.</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+        </div>
+
+        <!-- ===== MENTOR FEEDBACK ===== -->
+        <div class="bento-item mentor-card">
+            <div class="mentor-header">
+                <div class="mentor-avatar">AI</div>
+                <label>MENTOR FEEDBACK</label>
+            </div>
+
+            <p class="mentor-text">
+                {{ submission.feedback }}
+            </p>
+        </div>
+
+        <!-- ===== USER PROMPT ===== -->
+        <div class="bento-item prompt-card">
+            <div class="prompt-header">
+                <label>YOUR SUBMITTED PROMPT</label>
+                <button class="copy-btn" onclick="navigator.clipboard.writeText(`{{ submission.prompt_text|escapejs }}`)">
+                    Copy
+                </button>
+            </div>
+
+            <div class="prompt-display">
+                <pre><code>{{ submission.prompt_text }}</code></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= ACTIONS ================= -->
+    <footer class="result-actions">
+        <a href="{% url 'challenge_details' submission.challenge.id %}" class="btn-secondary">
+            Retry Challenge
+        </a>
+        <a href="{% url 'challenge_list' %}" class="btn-main">
+            Back to Arena
+        </a>
+    </footer>
+
+</div>
+
+<script>
+setTimeout(() => {
+    document.querySelectorAll('.toast-alert')
+      .forEach(t => t.style.display = 'none');
+}, 3500);
+</script>
+
+
+</body>
+</html>

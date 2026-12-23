@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Prompt Odyssey</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Challenges/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts/dashboard.css' %}">
+</head>
+
+<body>
+
+    <div class="aurora-bg"></div>
+    <div class="aurora-bg-2"></div>
+
+    <div class="dashboard-wrapper">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">PO</div>
+
+            <nav class="nav-links">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">⊞</span> Dashboard
+                </a>
+                <a href="{% url 'challenge_list' %}" class="nav-item disabled">
+                    <span class="nav-icon">⚔️</span> Challenges
+                </a>
+                <a href="{% url 'submission_list' %}" class="nav-item disabled">
+                    <span class="nav-icon">📝</span> Submissions
+                </a>
+                <a href="{% url 'leaderboard' %}" class="nav-item disabled">
+                    <span class="nav-icon">🏆</span> Leaderboard
+                </a>
+                <div class="nav-divider"></div>
+                <a href="{% url 'profile' %}" class="nav-item disabled">
+                    <span class="nav-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <a href="{% url 'logout' %}" class="logout-btn">
+                <span class="nav-icon">⤶</span> Logout
+            </a>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+                <div class="welcome-text">
+                    <h1>
+                        Welcome back,
+                        <span class="user-gradient">{{ request.user.username }}</span>
+                    </h1>
+                    <p>{{ today|date:"F d, Y" }} | System Status: Optimal</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="rank-badge">
+                        Level {{ profile.level }}
+                    </div>
+                    <img src="{{ profile.profile_image.url }}" class="avatar" alt="Profile Avatar">
+                </div>
+            </header>
+
+            <!-- GRID -->
+            <div class="dashboard-grid">
+
+                <!-- ACTIVE CHALLENGE (STATIC PLACEHOLDER) -->
+                <section class="grid-card active-challenge-hero">
+                    <div class="card-content">
+                        <span class="label">Priority Mission</span>
+
+                        {% if today_challenge and not today_completed %}
+                        <span class="label">TODAY’S MISSION</span>
+
+                        <h2>{{ today_challenge.title }}</h2>
+                        <p>{{ today_challenge.scenario|truncatewords:20 }}</p>
+
+                        <a href="{% url 'challenge_details' today_challenge.id %}" class="btn-main">
+                            Start Mission
+                        </a>
+
+                        {% else %}
+                        <span class="label">TODAY’S MISSION</span>
+
+                        <h2>Mission Completed 🎉</h2>
+                        <p>You’ve already completed today’s challenge.</p>
+
+                        <a href="{% url 'challenge_list' %}" class="btn-main">
+                            Explore More Challenges
+                        </a>
+                        {% endif %}
+
+
+                    </div>
+
+                    <div class="card-visual">
+                        <div class="floating-orb"></div>
+                    </div>
+                </section>
+
+
+                <!-- XP -->
+                <section class="grid-card stats-card">
+                    <h3>Total XP</h3>
+                    <div class="stat-value">{{ profile.xp }}</div>
+                    <p class="stat-meta">Earn XP by completing challenges</p>
+                </section>
+
+                <!-- RANK (LOCKED) -->
+                <section class="grid-card stats-card">
+                    <h3>Global Rank</h3>
+                    <div class="stat-value">#{{ global_rank }}</div>
+                    <p class="stat-meta">Based on total XP</p>
+
+                </section>
+
+                <!-- STREAK -->
+                <section class="grid-card stats-card">
+                    <h3>Current Streak</h3>
+                    <div class="stat-value">{{ profile.current_streak }} <span
+                            style="font-size: 1.5rem; vertical-align: middle;">🔥</span></div>
+                    <p class="stat-meta">Longest: {{ profile.longest_streak }} days</p>
+                </section>
+
+                <!-- CHALLENGES (LOCKED) -->
+                <section class="grid-card stats-card">
+                    <h3>Challenges</h3>
+                    <div class="stat-value">{{ completed_challenges }}</div>
+                    <p class="stat-meta">
+                        {% if completed_challenges %}
+                        Challenges completed
+                        {% else %}
+                        No challenges completed yet
+                        {% endif %}
+                    </p>
+                </section>
+
+                <!-- ACTIVITY (PLACEHOLDER) -->
+                <section class="grid-card activity-feed full-width">
+                    <div class="feed-header">
+                        <div class="header-text">
+                            <h3>Recent Execution History</h3>
+                            <p>Tracking the latest neural prompt deployments.</p>
+                        </div>
+                        <div class="header-status">
+                            <span class="status-indicator"></span> LIVE_FEED
+                        </div>
+                    </div>
+
+                    <ul class="history-list">
+                        {% if recent_submissions %}
+                        {% for sub in recent_submissions %}
+                        <li class="history-row">
+                            <div class="history-main">
+                                <span class="status-dot success"></span>
+                                <div class="history-info">
+                                    <span class="mission-name">{{ sub.challenge.title }}</span>
+                                    <span class="mission-id">ID: #{{ sub.id|add:"1000" }}</span>
+                                </div>
+                            </div>
+
+                            <div class="history-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">PRECISION</span>
+                                    <span class="meta-value">{{ sub.score }}/50</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">TIMESTAMP</span>
+                                    <span class="meta-value">{{ sub.created_at|timesince }} ago</span>
+                                </div>
+                            </div>
+
+                            <a href="{% url 'submission_result' sub.id %}" class="btn-inspect">Inspect</a>
+                        </li>
+                        {% endfor %}
+                        {% else %}
+                        <li class="empty-log">
+                            <p>No telemetry detected. Initialize a mission to start logging.</p>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+</body>
+
+</html>

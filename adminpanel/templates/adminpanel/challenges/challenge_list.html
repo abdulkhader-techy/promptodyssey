@@ -1,0 +1,109 @@
+{% extends "adminpanel/base.html" %}
+{% load static %}
+
+{% block title %}Manage Challenges | Root Access{% endblock %}
+{% block page_title %}DATABASE / MISSIONS{% endblock %}
+{% block extra_css %}{% endblock %}
+{% block content %}
+<header class="section-header-hud">
+    <div class="header-info">
+        <h1>Challenge Management</h1>
+        <p>Operational control for mission deployment and configuration.</p>
+    </div>
+    <div class="header-actions">
+        <a href="#" class="btn-create-mission">
+            <span class="plus-icon">+</span> Initialize New Mission
+        </a>
+    </div>
+</header>
+
+<div class="data-pane-card">
+    <div class="table-scroller">
+        <table class="control-table">
+            <thead>
+                <tr>
+                    <th>MISSION_TITLE</th>
+                    <th>COMPLEXITY</th>
+                    <th>XP_YIELD</th>
+                    <th>DEPLOYMENT_STATUS</th>
+                    <th>OPERATIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for challenge in challenges %}
+                <tr data-id="{{ challenge.id }}">
+                    <td class="mission-name-cell">
+                        <strong>{{ challenge.title }}</strong>
+                        <span class="sub-id">ID: #{{ challenge.id }}</span>
+                    </td>
+                    <td>
+                        <span class="diff-chip {{ challenge.difficulty|lower }}">
+                            {{ challenge.difficulty|upper }}
+                        </span>
+                    </td>
+                    <td class="mono-text">{{ challenge.xp_reward }}</td>
+                    <td>
+                        <div class="status-toggle-box">
+                            <label class="ios-switch">
+                                <input 
+                                    type="checkbox" 
+                                    {% if challenge.is_active %}checked{% endif %}
+                                    onchange="toggleChallenge({{ challenge.id }}, this)"
+                                >
+                                <span class="ios-slider"></span>
+                            </label>
+                            <span class="status-label">{% if challenge.is_active %}ACTIVE{% else %}STAGED{% endif %}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-cluster">
+                            <a href="#" class="btn-iconic edit" title="Modify">✎</a>
+                            <a href="#" class="btn-iconic delete" title="Decommission">🗑</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr class="empty-row">
+                    <td colspan="5">
+                        <div class="empty-state-msg">
+                            <span class="icon">🛰️</span>
+                            <p>No missions found in the current sector.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function toggleChallenge(challengeId, checkbox) {
+    const label = checkbox.closest('.status-toggle-box').querySelector('.status-label');
+    
+    // Optimistic UI update
+    label.textContent = checkbox.checked ? "ACTIVE" : "STAGED";
+
+    fetch(`/admin/challenges/toggle/${challengeId}/`, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}",
+            "Content-Type": "application/json"
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.success) {
+            checkbox.checked = !checkbox.checked;
+            label.textContent = checkbox.checked ? "ACTIVE" : "STAGED";
+            showToast("System Error: Update Refused", "error");
+        }
+    })
+    .catch(() => {
+        checkbox.checked = !checkbox.checked;
+        label.textContent = checkbox.checked ? "ACTIVE" : "STAGED";
+        showToast("Network Failure", "error");
+    });
+}
+</script>
+{% endblock %}

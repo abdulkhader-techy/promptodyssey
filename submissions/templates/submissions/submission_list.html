@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Logs | Prompt Odyssey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Challenges/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/submissions/submissions.css' %}">
+</head>
+<body>
+
+<div class="aurora-bg"></div>
+<div class="aurora-bg-2"></div>
+
+<div class="archive-container">
+
+    <header class="archive-header">
+      <div class="header-content">
+          <nav class="breadcrumb">
+              <span>Arena</span> / <span>MISSION_LOGS</span>
+          </nav>
+          <h1>Execution History</h1>
+      </div>
+
+      <div class="header-controls">
+          <a href="{% url 'user_dashboard' %}" class="btn-dashboard-return">
+              <span class="nav-icon">⊞</span>
+              <span class="nav-text">Return to Command</span>
+          </a>
+          
+          <div class="stats-hud">
+              <div class="hud-item">
+                  <span class="label">AVG_SCORE</span>
+                  <span class="value">{{ avg_score }}</span>
+              </div>
+              <div class="hud-item">
+                  <span class="label">COMPLETED</span>
+                  <span class="value">{{ submissions|length }}</span>
+              </div>
+          </div>
+      </div>
+  </header>
+
+    <main class="log-grid">
+        {% for sub in submissions %}
+        <div class="log-card" data-grade="{% if sub.score > 40 %}S{% elif sub.score > 30 %}A{% else %}B{% endif %}">
+            <div class="card-inner">
+                <div class="card-top">
+                    <div class="mission-info">
+                        <span class="serial">LOG_ID: #{{ sub.id }}</span>
+                        <h3>{{ sub.challenge.title }}</h3>
+                    </div>
+                    <div class="score-hex">
+                        <svg viewBox="0 0 100 100">
+                            <polygon points="50 5, 95 25, 95 75, 50 95, 5 75, 5 25" />
+                        </svg>
+                        <span class="grade-text">{{ sub.score }}</span>
+                    </div>
+                </div>
+
+                <div class="card-mid">
+                    <div class="meta-tag">
+                        <span class="icon">🤖</span> Mistral-7B
+                    </div>
+                    <div class="meta-tag">
+                        <span class="icon">📅</span> {{ sub.created_at|date:"M d, Y" }}
+                    </div>
+                </div>
+
+                <div class="card-bottom">
+                    <p class="preview-text">
+                        "{{ sub.prompt_text|truncatechars:60 }}"
+                    </p>
+                    <a href="{% url 'submission_result' sub.id %}" class="btn-view-result">
+                        <span class="btn-glow"></span>
+                        VIEW ANALYSIS
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-logs">
+            <p>No mission data found. Enter the arena to initialize history.</p>
+        </div>
+        {% endfor %}
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Odyssey | The AI Arena</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Challenges/index.css' %}">
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+    <div class="aurora-bg-2"></div>
+
+    <div class="container">
+        
+        <section class="hero">
+            <h1>Prompt Odyssey</h1>
+            <div class="hero-tagline">The Competitive AI Arena</div>
+            <p>Join the daily challenge. Compete with the best prompt engineers. <br> Rated by humans, powered by AI.</p>
+            
+            <a href="accounts/login/" class="btn-main">Enter the Arena</a>
+
+            <div class="hero-preview">
+                <div style="display:flex; gap: 8px; margin-bottom: 15px;">
+                    <div style="width:12px; height:12px; background:#ef4444; border-radius:50%"></div>
+                    <div style="width:12px; height:12px; background:#fbbf24; border-radius:50%"></div>
+                    <div style="width:12px; height:12px; background:#22c55e; border-radius:50%"></div>
+                </div>
+                <div style="font-family: monospace; color: #334155;">
+                    <span style="color: #6366f1; font-weight: bold;">User:</span> Write a horror story in 4 words.<br><br>
+                    <span style="color: #a855f7; font-weight: bold;">AI (Mistral):</span> "Baby shoes. Never worn." <br><br>
+                    <span style="color: #059669; font-weight: bold;">Community Rating:</span> ★★★★★ (4.9/5)
+                    <span class="typing-dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Master the Latent Space</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon-box">⚡</div>
+                    <h3>Daily Drops</h3>
+                    <p>Every 24 hours, a new constraint appears. Test your flexibility against different LLMs like Llama-3 and Mistral.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">⚖️</div>
+                    <h3>Blind Voting</h3>
+                    <p>Submissions are anonymized. The community votes on the output quality, not the influencer.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box">📈</div>
+                    <h3>Global Rank</h3>
+                    <p>Climb the Elo ladder. Go from "Script Kiddie" to "Prompt Architect" and earn profile badges.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <div class="cta-bg"></div>
+            <div class="cta-content">
+                <h2>Ready to test your skills?</h2>
+                <p>Join 10,000+ engineers crafting the future of communication.</p>
+                <a href="accounts/register/" class="btn-white">Initialize Account</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="brand">PROMPT ODYSSEY</div>
+                <div class="footer-links">
+                    <a href="#">Challenges</a>
+                    <a href="#">Leaderboard</a>
+                    <a href="#">API Docs</a>
+                    <a href="#">Login</a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Prompt Odyssey.
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

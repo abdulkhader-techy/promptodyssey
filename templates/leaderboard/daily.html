@@ -1,0 +1,14 @@
+<h2>🏆 Today’s Champions</h2>
+
+{% if top_submissions %}
+    <ol class="daily-leaderboard">
+        {% for sub in top_submissions %}
+        <li class="rank-{{ forloop.counter }}">
+            <strong>{{ sub.user.username }}</strong>
+            <span>{{ sub.score }}/50</span>
+        </li>
+        {% endfor %}
+    </ol>
+{% else %}
+    <p>No submissions yet. Be the first!</p>
+{% endif %}

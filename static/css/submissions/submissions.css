@@ -1,0 +1,187 @@
+/* --- CONTAINER --- */
+.archive-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- HUD HEADER --- */
+.archive-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+}
+
+.archive-header h1 { font-size: 4rem; letter-spacing: -3px; font-weight: 900; }
+
+.stats-hud {
+    display: flex;
+    gap: 20px;
+    background: #0f172a;
+    padding: 20px 40px;
+    border-radius: 24px;
+    color: white;
+}
+
+.hud-item { display: flex; flex-direction: column; }
+.hud-item .label { font-size: 0.6rem; letter-spacing: 2px; color: #64748b; }
+.hud-item .value { font-family: monospace; font-size: 1.5rem; font-weight: 800; color: #6366f1; }
+
+/* --- THE LOG GRID --- */
+.log-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 30px;
+}
+
+/* --- LOG CARD: THE DATA CRYSTAL --- */
+.log-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid white;
+    border-radius: 32px;
+    padding: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.log-card:hover {
+    transform: translateY(-10px) rotate(1deg);
+    background: white;
+    box-shadow: 0 30px 60px rgba(99, 102, 241, 0.1);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.serial { font-family: monospace; font-size: 0.7rem; color: #94a3b8; letter-spacing: 1px; }
+.card-top h3 { font-size: 1.4rem; font-weight: 900; margin-top: 5px; line-height: 1.2; }
+
+/* Score Hex Badge */
+.score-hex {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-hex svg {
+    position: absolute;
+    width: 100%; height: 100%;
+    fill: #f1f5f9;
+    transition: fill 0.3s;
+}
+
+.log-card:hover .score-hex svg { fill: #6366f1; }
+.grade-text { position: relative; font-weight: 900; font-size: 1.1rem; color: #0f172a; transition: color 0.3s; }
+.log-card:hover .grade-text { color: white; }
+
+/* Mid Section */
+.card-mid { display: flex; gap: 15px; margin-bottom: 25px; }
+.meta-tag { font-size: 0.75rem; font-weight: 700; color: #64748b; background: rgba(0,0,0,0.03); padding: 5px 12px; border-radius: 50px; }
+
+/* Bottom Section */
+.preview-text { font-style: italic; color: #94a3b8; font-size: 0.9rem; margin-bottom: 25px; border-left: 2px solid #e2e8f0; padding-left: 15px; }
+
+/* The Modern Button */
+.btn-view-result {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #0f172a;
+    color: white;
+    padding: 14px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.btn-view-result:hover { background: #6366f1; }
+
+.btn-glow {
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+}
+.btn-view-result:hover .btn-glow { left: 100%; }
+
+/* --- HEADER STRUCTURE --- */
+.archive-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Keeps H1 and Stats aligned at the bottom */
+    margin-bottom: 60px;
+}
+
+.header-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Pushes everything inside to the right */
+    gap: 15px;
+}
+
+/* --- DASHBOARD RETURN BUTTON --- */
+.btn-dashboard-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: rgba(15, 23, 42, 0.05);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 50px;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-dashboard-return .nav-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-dashboard-return:hover {
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-dashboard-return:hover .nav-icon {
+    transform: rotate(90deg);
+    color: #6366f1; /* Pops the icon color on hover */
+}
+
+/* Ensure the stats HUD doesn't shift */
+.stats-hud {
+    display: flex;
+    gap: 20px;
+    background: #0f172a;
+    padding: 15px 30px;
+    border-radius: 20px;
+    color: white;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .archive-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .log-grid { grid-template-columns: 1fr; }
+}

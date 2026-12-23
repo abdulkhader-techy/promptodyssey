@@ -1,0 +1,87 @@
+/* --- DATA PANE CARD --- */
+.data-pane-card {
+    background: white;
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.control-table { width: 100%; border-collapse: collapse; text-align: left; }
+
+.control-table th {
+    background: #f8fafc;
+    padding: 18px 25px;
+    font-size: 0.65rem;
+    font-weight: 900;
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid #f1f5f9;
+    text-transform: uppercase;
+}
+
+.control-table td { 
+    padding: 16px 25px; 
+    border-bottom: 1px solid #f8fafc; 
+    vertical-align: middle; 
+    font-size: 0.9rem;
+}
+
+/* --- RANK STYLING --- */
+.rank-cell { width: 80px; }
+.rank-badge {
+    font-family: 'Fira Code', monospace;
+    font-weight: 800;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+/* --- USER IDENTITY --- */
+.user-cell { display: flex; align-items: center; gap: 12px; }
+.user-avatar-hex {
+    width: 32px; height: 32px;
+    background: #0f172a; color: white;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 900;
+}
+.user-info strong { display: block; color: #0f172a; }
+.user-info .sub-text { font-size: 0.7rem; color: #94a3b8; }
+
+/* --- PRECISION GAUGE --- */
+.precision-gauge { display: flex; flex-direction: column; gap: 6px; width: 120px; }
+.mono-font { font-family: 'Fira Code', monospace; font-weight: 700; color: #6366f1; }
+
+.mini-bar-bg { width: 100%; height: 4px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
+.mini-bar-fill { height: 100%; background: #6366f1; border-radius: 10px; }
+
+/* --- STATUS INDICATORS --- */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Fira Code', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.status-indicator .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+.status-good { color: #10b981; }
+.status-good .dot { background: #10b981; box-shadow: 0 0 8px #10b981; }
+
+.status-warn { color: #f59e0b; }
+.status-warn .dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+
+/* --- ROW HOVER --- */
+.rank-row { transition: background 0.2s; }
+.rank-row:hover { background: #fcfdfe; }
+
+/* Top 3 Highlighting (Subtle) */
+.rank-row:nth-child(1) .rank-badge { background: #0f172a; color: white; }
+.rank-row:nth-child(2) .rank-badge { background: #475569; color: white; }
+.rank-row:nth-child(3) .rank-badge { background: #94a3b8; color: white; }

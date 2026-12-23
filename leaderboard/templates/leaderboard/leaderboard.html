@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Rankings | Prompt Odyssey</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Challenges/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/leaderboard/leaderboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/leaderboard/tabs.css' %}">
+</head>
+
+<body>
+
+    <div class="aurora-bg"></div>
+
+    <div class="leaderboard-wrapper">
+
+        <header class="leaderboard-header">
+            <div class="header-left">
+                <nav class="breadcrumb">ARENA / <span>GLOBAL_RANKING</span></nav>
+                <h1>Elite Architects</h1>
+                <p>Ranked by average prompt precision across all missions.</p>
+            </div>
+            <div class="header-right">
+                <a href="{% url 'dashboard' %}" class="btn-dashboard-return">
+                    <span class="nav-icon">⊞</span>
+                    <span class="nav-text">Return to Command</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Timeframe Tabs -->
+        <div class="timeframe-tabs">
+            <a href="?timeframe=all_time"
+                class="tab-btn {% if current_timeframe == 'all_time' or not current_timeframe %}active{% endif %}">
+                ALL TIME
+            </a>
+            <a href="?timeframe=weekly" class="tab-btn {% if current_timeframe == 'weekly' %}active{% endif %}">
+                WEEKLY CHAMPIONS
+            </a>
+            <a href="?timeframe=daily" class="tab-btn {% if current_timeframe == 'daily' %}active{% endif %}">
+                DAILY CHALLENGE
+            </a>
+        </div>
+
+        <h2 class="section-title">{{ period_label }}</h2>
+
+
+        {% if leaderboard %}
+        <section class="podium-section">
+            {% for row in leaderboard|slice:":3" %}
+            <div class="podium-card rank-{{ forloop.counter }}">
+                <div class="rank-crown">
+                    {% if forloop.counter == 1 %}👑{% elif forloop.counter == 2 %}🥈{% else %}🥉{% endif %}
+                </div>
+                <div class="user-avatar">{{ row.user__username|slice:":1"|upper }}</div>
+                <h3>{{ row.user__username }}</h3>
+                <div class="podium-stats">
+                    <div class="stat">
+                        <span class="label">AVG_SCORE</span>
+                        <span class="value">{{ row.avg_score|floatformat:1 }}</span>
+                    </div>
+                </div>
+                <div class="rank-number">#{{ forloop.counter }}</div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="ranking-list-container">
+            <div class="list-header">
+                <span class="col-rank"># RANK</span>
+                <span class="col-user">ARCHITECT</span>
+                <span class="col-score">PRECISION</span>
+                <span class="col-subs">MISSIONS</span>
+            </div>
+
+            <div class="list-body">
+                {% for row in leaderboard|slice:"3:" %}
+                <div class="rank-row">
+                    <div class="col-rank">#{{ forloop.counter|add:3 }}</div>
+                    <div class="col-user">
+                        <div class="mini-avatar">{{ row.user__username|slice:":1"|upper }}</div>
+                        <span>{{ row.user__username }}</span>
+                    </div>
+                    <div class="col-score">
+                        <div class="score-bar-bg">
+                            <div class="score-bar-fill" style="width: {{ row.avg_score|add:row.avg_score }} %;"></div>
+                        </div>
+                        <span class="score-val">{{ row.avg_score|floatformat:1 }}</span>
+                    </div>
+                    <div class="col-subs">{{ row.submissions_count }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% else %}
+        <div class="empty-state">
+            <p>Scanning for signals... No ranking data available in the current sector.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

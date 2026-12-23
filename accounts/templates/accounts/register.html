@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Identity | Prompt Odyssey</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/accounts/register.css' %}">
+    <link rel="stylesheet" href="{% static 'css/public/toast.css' %}">
+</head>
+<body>
+
+<div class="aurora-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<a href="/" class="brand-logo">PO</a>
+
+<div class="interface-wrapper">
+    <form class="prompt-card" id="registerForm" method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+        
+
+        <div class="card-header">
+            <div class="ai-avatar">AI</div>
+            <div class="system-msg" id="aiMessage">
+                New user detected. Fill required fields to generate your latent identity.
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="prompt-sentence">
+
+                <div class="form-row">
+                    <span class="highlight-text">Agent ID</span>
+                    <div class="inline-input-container">
+                        <input type="text" class="inline-input"
+                               id="username"
+                               name="username"
+                               placeholder="username"
+                               required>
+                        <span class="input-label">Username</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <span class="highlight-text">Frequency</span>
+                    <div class="inline-input-container">
+                        <input type="email" class="inline-input"
+                               id="email"
+                               name="email"
+                               placeholder="name@email.com"
+                               required>
+                        <span class="input-label">Email Address</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <span class="highlight-text">Access Key</span>
+                    <div class="inline-input-container">
+                        <input type="password" class="inline-input"
+                               id="password"
+                               name="password"
+                               placeholder="••••••••"
+                               required>
+                        <span class="input-label">Password</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <span class="highlight-text">Verify Key</span>
+                    <div class="inline-input-container">
+                        <input type="password" class="inline-input"
+                               id="confirm_password"
+                               name="confirm_password"
+                               placeholder="••••••••"
+                               required>
+                        <span class="input-label">Confirm Password</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="submit" class="generate-btn" id="submitBtn">
+                <span>Initialize Protocol</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="card-footer">
+            <div id="statusText"><span class="status-dot"></span> System Ready</div>
+            <div class="token-count">0 Tokens</div>
+        </div>
+    </form>
+
+    <div class="auth-links">
+        <a href="{% url 'login' %}">Already have an identity? Login</a>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+
+    <script>
+        const djangoMessages = [
+            {% for message in messages %}
+                {
+                    text: "{{ message|escapejs }}",
+                    level: "{{ message.tags }}"
+                },
+            {% endfor %}
+        ];
+    </script>
+
+    <script>
+        const container = document.getElementById('toast-container');
+
+        djangoMessages.forEach(msg => {
+            const toast = document.createElement('div');
+            toast.className = `toast ${msg.level}`;
+            toast.textContent = msg.text;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        });
+    </script>
+
+
+<script>
+    const inputs = document.querySelectorAll('input');
+    const aiMessage = document.getElementById('aiMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const tokenDisplay = document.querySelector('.token-count');
+
+    function updateTokens() {
+        let text = '';
+        inputs.forEach(i => text += i.value);
+        tokenDisplay.textContent = `${Math.ceil(text.length / 3)} Tokens`;
+    }
+
+    inputs.forEach(input => input.addEventListener('input', updateTokens));
+
+    document.getElementById('registerForm').addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <div style="display:inline-block;width:16px;height:16px;
+            border:2px solid rgba(255,255,255,0.3);
+            border-top-color:#fff;border-radius:50%;
+            animation:spin 1s linear infinite;"></div>
+            <span>Initializing Identity...</span>
+        `;
+        aiMessage.innerText = "Writing user record to authentication core...";
+    });
+
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes spin { to { transform: rotate(360deg); } }`;
+    document.head.appendChild(style);
+</script>
+
+</body>
+</html>

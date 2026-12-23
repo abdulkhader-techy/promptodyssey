@@ -1,0 +1,98 @@
+{% extends 'adminpanel/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Root Access{% endblock %}
+{% block page_title %}SYSTEM_OVERVIEW{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">👤</div>
+        <div class="stat-data">
+            <span class="label">Total Architects</span>
+            <span class="value">{{ total_users }}</span>
+        </div>
+        <div class="stat-trend positive">+12%</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⚔️</div>
+        <div class="stat-data">
+            <span class="label">Total Missions</span>
+            <span class="value">{{ total_challenges }}</span>
+        </div>
+    </div>
+
+    <div class="stat-card live-status">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-data">
+            <span class="label">Active Challenges</span>
+            <span class="value">{{ active_challenges }}</span>
+        </div>
+        <div class="pulse-ring"></div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-data">
+            <span class="label">Executions</span>
+            <span class="value">{{ total_submissions }}</span>
+        </div>
+        <div class="stat-trend positive">+84</div>
+    </div>
+</section>
+
+<section class="data-pane">
+    <div class="pane-header">
+        <div class="header-info">
+            <h2>Live Execution Stream</h2>
+            <p>Real-time prompt evaluations across the network</p>
+        </div>
+        <div class="pane-actions">
+            <button class="btn-refresh" onclick="location.reload();">
+                <span>↻</span> Sync Feed
+            </button>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table class="stream-table">
+            <thead>
+                <tr>
+                    <th>TIME</th>
+                    <th>ARCHITECT</th>
+                    <th>CHALLENGE</th>
+                    <th>ACCURACY</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sub in recent_submissions %}
+                <tr>
+                    <td class="mono-font">{{ sub.created_at|date:"H:i:s" }}</td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar-mini">{{ sub.user.username|slice:":1"|upper }}</div>
+                            <strong>{{ sub.user.username }}</strong>
+                        </div>
+                    </td>
+                    <td>{{ sub.challenge.title }}</td>
+                    <td>
+                        <div class="accuracy-pill {% if sub.score > 40 %}high{% elif sub.score > 25 %}mid{% else %}low{% endif %}">
+                            {{ sub.score }}/50
+                        </div>
+                    </td>
+                    <td><span class="status-tag">Verified</span></td>
+                    <td><a href="{% url 'submission_result' sub.id %}" class="inspect-link">Inspect_Log</a></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-msg">Scanning for signals... No recent executions found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena | Prompt Odyssey</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Challenges/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Challenges/list.css' %}">
+</head>
+
+<body>
+
+    <div class="aurora-bg"></div>
+    <div class="aurora-bg-2"></div>
+
+    <div class="container">
+
+        <header class="arena-header">
+            <div class="header-top">
+                <div class="arena-title">
+                    <nav class="breadcrumb">SYSTEM / <span>CHALLENGE_ARENA</span></nav>
+                    <h1>Mission Briefing</h1>
+                    <p>Filter by complexity or status to find your next objective.</p>
+                </div>
+
+                <div class="header-actions">
+                    <button class="btn-filter-toggle" onclick="toggleFilters()" id="filterToggleBtn">
+                        <span class="icon">⚡</span>
+                        <span class="text">Filter Missions</span>
+                    </button>
+
+                    <a href="{% url 'user_dashboard' %}" class="btn-dashboard-return">
+                        <span class="nav-icon">⊞</span>
+                        <span class="nav-text">Return to Command</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="arena-filter-bar" id="filterPanel">
+                <div class="control-group">
+                    <span class="control-label">SORT_BY</span>
+                    <div class="sort-buttons">
+                        <a href="?sort=date&status={{ request.GET.status|default:'all' }}&difficulty={{ request.GET.difficulty|default:'all' }}"
+                            class="sort-link {% if request.GET.sort == 'date' or not request.GET.sort %}active{% endif %}">
+                            Recent
+                        </a>
+                        <a href="?sort=difficulty&status={{ request.GET.status|default:'all' }}&difficulty={{ request.GET.difficulty|default:'all' }}"
+                            class="sort-link {% if request.GET.sort == 'difficulty' %}active{% endif %}">
+                            Complexity
+                        </a>
+                    </div>
+                </div>
+
+                <div class="filter-divider"></div>
+
+                <div class="control-group">
+                    <span class="control-label">STATUS</span>
+                    <div class="sort-buttons">
+                        <a href="?status=all&sort={{ request.GET.sort|default:'date' }}&difficulty={{ request.GET.difficulty|default:'all' }}"
+                            class="sort-link {% if request.GET.status == 'all' or not request.GET.status %}active{% endif %}">
+                            All
+                        </a>
+                        <a href="?status=attempted&sort={{ request.GET.sort|default:'date' }}&difficulty={{ request.GET.difficulty|default:'all' }}"
+                            class="sort-link {% if request.GET.status == 'attempted' %}active{% endif %}">
+                            Attempted
+                        </a>
+                        <a href="?status=not_attempted&sort={{ request.GET.sort|default:'date' }}&difficulty={{ request.GET.difficulty|default:'all' }}"
+                            class="sort-link {% if request.GET.status == 'not_attempted' %}active{% endif %}">
+                            New
+                        </a>
+                    </div>
+                </div>
+
+                <div class="filter-divider"></div>
+
+                <div class="control-group">
+                    <span class="control-label">COMPLEXITY</span>
+                    <div class="sort-buttons">
+                        <a href="?difficulty=all&sort={{ request.GET.sort|default:'date' }}&status={{ request.GET.status|default:'all' }}"
+                            class="sort-link {% if request.GET.difficulty == 'all' or not request.GET.difficulty %}active{% endif %}">
+                            All
+                        </a>
+                        <a href="?difficulty=easy&sort={{ request.GET.sort|default:'date' }}&status={{ request.GET.status|default:'all' }}"
+                            class="sort-link {% if request.GET.difficulty == 'easy' %}active{% endif %}">
+                            Easy
+                        </a>
+                        <a href="?difficulty=medium&sort={{ request.GET.sort|default:'date' }}&status={{ request.GET.status|default:'all' }}"
+                            class="sort-link {% if request.GET.difficulty == 'medium' %}active{% endif %}">
+                            Medium
+                        </a>
+                        <a href="?difficulty=hard&sort={{ request.GET.sort|default:'date' }}&status={{ request.GET.status|default:'all' }}"
+                            class="sort-link {% if request.GET.difficulty == 'hard' %}active{% endif %}">
+                            Hard
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function toggleFilters() {
+                    const panel = document.getElementById('filterPanel');
+                    const btn = document.getElementById('filterToggleBtn');
+
+                    panel.classList.toggle('active');
+                    btn.classList.toggle('active');
+
+                    // Optional: Update arrow rotation
+                    if (panel.classList.contains('active')) {
+                        btn.querySelector('.arrow').style.transform = 'rotate(180deg)';
+                    } else {
+                        btn.querySelector('.arrow').style.transform = 'rotate(0deg)';
+                    }
+                }
+            </script>
+        </header>
+
+        {% if challenges %}
+        <div class="challenge-grid">
+            {% for challenge in challenges %}
+            <div
+                class="mission-card {{ challenge.difficulty|lower }} {% if challenge.is_today %}priority-mission{% endif %}">
+                <div class="card-glow"></div>
+                <div class="card-header">
+                    <span class="difficulty-tag">
+                        {{ challenge.difficulty|title }}
+                    </span>
+
+                    {% if challenge.is_today %}
+                    <span class="today-badge">TODAY</span>
+                    {% else %}
+                    <span class="xp-tag">
+                        {{ challenge.xp_reward }} XP
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+                    <h3>{{ challenge.title }}</h3>
+                    <p>{{ challenge.scenario|truncatewords:15 }}</p>
+                </div>
+                <div class="card-footer">
+                    <div class="date-added">
+                        <span class="icon">📅</span>
+                        {{ challenge.created_at|date:"M d, Y" }}
+                    </div>
+                    <a href="{% url 'challenge_details' challenge.id %}" class="btn-enter">
+                        Enter Arena <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🛰️</div>
+            <h3>No Missions Detected</h3>
+            <p>Adjust your filters or check back later for new mission drops.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

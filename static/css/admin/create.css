@@ -1,0 +1,136 @@
+/* --- CONTAINER --- */
+.form-container-focused {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+/* --- HEADER --- */
+.form-header {
+    padding: 30px 40px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+
+.form-header h2 { font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+.form-header p { font-size: 0.9rem; color: #64748b; margin-top: 4px; }
+
+/* --- FORM GRID --- */
+.admin-config-form { padding: 40px; }
+.form-grid-layout { display: flex; flex-direction: column; gap: 25px; }
+
+.form-field { display: flex; flex-direction: column; gap: 8px; }
+.form-field.full-width { grid-column: span 2; }
+
+.form-row-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* --- INPUT STYLING --- */
+.form-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Targeting Django Form Widgets */
+.form-field input, 
+.form-field select, 
+.form-field textarea {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #0f172a;
+    transition: all 0.2s ease;
+    background-color: #fcfdfe;
+}
+
+.form-field textarea { min-height: 120px; line-height: 1.6; resize: vertical; }
+
+.form-field input:focus, 
+.form-field select:focus, 
+.form-field textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.field-hint { font-size: 0.8rem; color: #94a3b8; }
+
+/* --- TOGGLE SWITCH --- */
+.form-field-checkbox {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 12px;
+}
+
+.toggle-text { font-size: 0.9rem; font-weight: 600; color: #1e293b; }
+
+/* --- ACTION BAR --- */
+.form-action-bar {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-link-cancel {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #94a3b8;
+    transition: color 0.2s;
+}
+
+.btn-link-cancel:hover { color: #ef4444; }
+
+.btn-primary-action {
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary-action:hover {
+    background: #6366f1;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* Error States */
+.alert-error {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    border-left: 4px solid #ef4444;
+}

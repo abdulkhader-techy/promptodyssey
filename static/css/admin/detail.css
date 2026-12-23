@@ -1,0 +1,183 @@
+/* --- LAYOUT STRUCTURE --- */
+
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- HERO CARD --- */
+.submission-hero-card {
+    background: white;
+    border-radius: 28px;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.system-label { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: #94a3b8; font-weight: 800; }
+.submission-hero-card h1 { font-size: 2.2rem; font-weight: 900; letter-spacing: -1.5px; margin: 5px 0 15px; }
+
+.status-pill {
+    background: #f1f5f9; padding: 6px 16px; border-radius: 50px;
+    font-size: 0.7rem; font-weight: 900; display: inline-flex; align-items: center; gap: 8px;
+}
+.status-pill.pending .pulse-dot { width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; animation: pulse 1.5s infinite; }
+
+/* Score Gauge */
+.hero-score { width: 100px; height: 100px; position: relative; }
+.circle-bg { fill: none; stroke: #f1f5f9; stroke-width: 3; }
+.circle-fill { fill: none; stroke: #6366f1; stroke-width: 3; stroke-linecap: round; transition: 1s; }
+.score-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.score-text .num { display: block; font-size: 1.5rem; font-weight: 900; color: #0f172a; }
+.score-text .total { font-size: 0.7rem; color: #94a3b8; font-weight: 700; }
+
+/* --- MODULES --- */
+.module-card {
+    background: white; border-radius: 24px; padding: 30px;
+    border: 1px solid rgba(0,0,0,0.05); margin-bottom: 25px;
+}
+.module-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.module-header label { font-size: 0.7rem; font-weight: 900; color: #6366f1; text-transform: uppercase; letter-spacing: 1px; }
+
+.prompt-terminal {
+    background: #020617; border-radius: 16px; padding: 25px;
+    font-family: 'Fira Code', monospace; color: #38bdf8;
+    line-height: 1.7; overflow-x: auto;
+}
+
+/* Criteria Visualization */
+.criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-bottom: 30px; }
+.criteria-item .info { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; }
+.bar-bg { height: 6px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; background: #6366f1; border-radius: 10px; }
+
+.mentor-feedback-box { background: #f8fafc; padding: 25px; border-radius: 16px; border-left: 4px solid #6366f1; }
+.mentor-feedback-box blockquote { font-style: italic; color: #475569; font-size: 1rem; line-height: 1.6; }
+
+/* --- SIDEBAR --- */
+.sidebar-card { background: white; border-radius: 24px; padding: 25px; border: 1px solid rgba(0,0,0,0.05); margin-bottom: 25px; }
+.card-label { display: block; font-size: 0.65rem; font-weight: 900; color: #94a3b8; text-transform: uppercase; margin-bottom: 20px; }
+
+.user-profile-mini { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+.avatar-hex { 
+    width: 45px; height: 45px; background: #0f172a; color: white;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    display: flex; align-items: center; justify-content: center; font-weight: 900;
+}
+
+.meta-item { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.85rem; }
+.meta-item span { color: #94a3b8; }
+
+/* Moderation Actions */
+.action-stack { display: flex; flex-direction: column; gap: 12px; }
+.btn-action {
+    width: 100%; padding: 12px; border-radius: 12px; border: none;
+    font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: 0.2s;
+}
+.btn-action.approve { background: #10b981; color: white; }
+.btn-action.flag { background: #fffbeb; color: #d97706; }
+.action-row-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-action.hide { background: #f1f5f9; color: #475569; }
+.btn-action.delete { background: #fef2f2; color: #ef4444; }
+
+.btn-copy{
+  padding: 4px;
+  border-radius: 6px;
+  background-color: #0f172a;
+  color: white;
+}
+
+.prompt-terminal {
+    background: #020617; 
+    border-radius: 16px; 
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    
+    /* Layout Safety */
+    max-width: 100%; 
+    box-sizing: border-box;
+    overflow-x: hidden; /* Prevent horizontal spill */
+}
+
+.prompt-terminal pre {
+    /* Critical Logic: Wraps text while preserving newlines */
+    white-space: pre-wrap;       
+    word-wrap: break-word;       
+    overflow-wrap: break-word;   
+    
+    /* Technical Styling */
+    font-family: 'Fira Code', monospace; 
+    font-size: 0.95rem;
+    line-height: 1.7; 
+    color: #38bdf8;
+    margin: 0;
+}
+
+/* Add a line-accent to the left to make long wrapped text readable */
+.prompt-terminal code {
+    display: block;
+    border-left: 2px solid rgba(56, 189, 248, 0.15);
+    padding-left: 15px;
+}
+
+/* Custom Scrollbar for Very Long Prompts */
+.prompt-terminal::-webkit-scrollbar {
+    width: 6px;
+}
+.prompt-terminal::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+.prompt-terminal::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.2);
+    border-radius: 10px;
+}
+
+.btn-copy:hover{
+  cursor: pointer;
+}
+
+@keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } 100% { opacity: 1; transform: scale(1); } }
+
+/* ===== TOAST SYSTEM ===== */
+.toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 999999;
+
+    background: rgba(15, 15, 25, 0.95);
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 10px;
+
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: all 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.success {
+    border-left: 4px solid #22c55e;
+}
+
+.toast.error {
+    border-left: 4px solid #ef4444;
+}

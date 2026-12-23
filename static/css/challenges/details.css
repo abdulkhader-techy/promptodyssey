@@ -1,0 +1,147 @@
+:root {
+    --wp-bg: #f8fafc;
+    --wp-text: #0f172a;
+    --wp-muted: #64748b;
+    --wp-accent: #6366f1;
+    --wp-terminal: #020617;
+    --wp-neon: #38bdf8;
+    --wp-glass: rgba(255, 255, 255, 0.7);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--wp-bg); 
+    color: var(--wp-text); 
+    height: 100vh; 
+    overflow: hidden; /* Prevents the whole page from scrolling */
+}
+
+/* --- HUD & LAYOUT --- */
+.workspace-nav { height: 70px; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+.back-link { text-decoration: none; color: var(--wp-accent); font-weight: 800; }
+.t-time { font-family: monospace; color: #ef4444; font-weight: 800; }
+
+.workspace-main { 
+    display: grid; 
+    grid-template-columns: 420px 1fr; 
+    height: calc(100vh - 70px); 
+    gap: 20px; 
+    padding: 20px; 
+}
+
+/* --- LEFT COLUMN --- */
+.briefing-column { background: var(--wp-glass); border: 1px solid white; border-radius: 28px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+.briefing-inner { padding: 30px; overflow-y: auto; flex-grow: 1; }
+
+.badge-row { display: flex; gap: 8px; margin-bottom: 25px; }
+.badge { padding: 5px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 800; color: white; }
+.badge.diff { background: var(--wp-text); }
+.badge.xp { background: var(--wp-accent); }
+
+.info-segment { margin-bottom: 25px; }
+.info-segment label { font-size: 0.65rem; font-weight: 900; color: var(--wp-accent); text-transform: uppercase; display: block; margin-bottom: 8px; }
+.info-segment p { font-size: 0.95rem; color: #475569; line-height: 1.6; }
+.constraints-box { background: #f1f5f9; padding: 20px; border-radius: 16px; border: 1px dashed #cbd5e1; }
+
+.mission-result-card { background: white; border-radius: 20px; padding: 25px; margin-top: 20px; border: 2px solid var(--wp-accent); }
+.score-pill { background: var(--wp-accent); color: white; padding: 2px 10px; border-radius: 50px; font-weight: 800; font-family: monospace; }
+
+/* --- RIGHT COLUMN (FIXED SPLIT) --- */
+.terminal-column { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+    height: 100%; /* Important: Fills the remaining grid height */
+    overflow: hidden; 
+}
+
+/* Shared Shell Styling */
+.editor-shell, .preview-shell { 
+    background: var(--wp-terminal); 
+    border-radius: 24px; 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; 
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* These flex values ensure the prompt and output share the height */
+.editor-shell { flex: 1.5; min-height: 0; } 
+.preview-shell { flex: 1; min-height: 0; border: 1px solid rgba(255,255,255,0.05); }
+
+.shell-header { 
+    padding: 12px 25px; 
+    background: rgba(255,255,255,0.03); 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    flex-shrink: 0; /* Prevents header from squishing */
+}
+
+.dots { display: flex; gap: 6px; }
+.dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.1); }
+.tab { font-family: monospace; font-size: 0.7rem; color: var(--wp-muted); letter-spacing: 1px; }
+
+/* Status Pill */
+.status-pill { font-family: monospace; font-size: 0.6rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--wp-muted); transition: all 0.3s ease; }
+
+/* Bodies - This is where the scroll logic lives */
+.editor-body, .preview-body { 
+    flex: 1; 
+    min-height: 0; 
+    display: flex;
+    flex-direction: column;
+}
+
+textarea { 
+    width: 100%; 
+    height: 100%; 
+    background: transparent; 
+    border: none; 
+    outline: none; 
+    padding: 30px; 
+    color: var(--wp-neon); 
+    font-family: 'Fira Code', monospace; 
+    font-size: 1.1rem; 
+    line-height: 1.7; 
+    resize: none; 
+    overflow-y: auto; /* Scroll internally if prompt is long */
+}
+
+.preview-body { 
+    padding: 25px; 
+    overflow-y: auto; /* Scroll internally if AI output is long */
+    background: rgba(0,0,0,0.2); 
+}
+
+pre { 
+    white-space: pre-wrap; 
+    word-break: break-word; /* Ensure text doesn't overflow horizontally */
+    color: #e2e8f0; 
+    font-family: 'Fira Code', monospace; 
+    font-size: 0.9rem; 
+    line-height: 1.6; 
+}
+
+/* Footers */
+.shell-footer { 
+    padding: 15px 30px; 
+    background: rgba(0,0,0,0.2); 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    flex-shrink: 0; /* Prevents footer from squishing */
+}
+
+#char-counter { font-family: monospace; font-size: 0.75rem; color: #475569; }
+
+.action-row { display: flex; gap: 12px; }
+.btn-ping { background: rgba(255,255,255,0.05); color: #94a3b8; border: 1px solid rgba(255,255,255,0.1); padding: 8px 18px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+.btn-execute { background: var(--wp-accent); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
+.btn-execute:disabled { background: #1e293b; color: #475569; cursor: not-allowed; }
+
+/* --- TOASTS --- */
+.toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+.toast-alert { background: white; padding: 16px 24px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-left: 4px solid var(--wp-accent); display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }

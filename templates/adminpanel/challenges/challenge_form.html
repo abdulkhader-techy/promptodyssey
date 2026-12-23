@@ -1,0 +1,91 @@
+{% extends "adminpanel/base.html" %}
+{% load static %}
+
+{% block title %}
+{% if mode == "create" %}Create Challenge{% else %}Edit Challenge{% endif %} | Root Access
+{% endblock %}
+
+{% block page_title %}
+CHALLENGE_CONFIGURATION / {% if mode == "create" %}NEW_ENTRY{% else %}EDIT_ID_{{ challenge.id }}{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/create.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container-focused">
+    <header class="form-header">
+        <div class="header-text">
+            <h2>{% if mode == "create" %}Create Challenge{% else %}Edit Challenge{% endif %}</h2>
+            <p>Define mission parameters, difficulty scaling, and system constraints.</p>
+        </div>
+    </header>
+
+    <form method="post" class="admin-config-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert-error">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <div class="form-grid-layout">
+            <div class="form-field">
+                <label for="{{ form.title.id_for_label }}">Mission Title</label>
+                {{ form.title }}
+                <span class="field-hint">Enter a descriptive name for the challenge.</span>
+            </div>
+
+            <div class="form-row-split">
+                <div class="form-field">
+                    <label for="{{ form.difficulty.id_for_label }}">Complexity Level</label>
+                    {{ form.difficulty }}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.xp_reward.id_for_label }}">XP Allocation</label>
+                    {{ form.xp_reward }}
+                </div>
+            </div>
+
+            <div class="form-field full-width">
+                <label for="{{ form.scenario.id_for_label }}">Scenario Briefing</label>
+                {{ form.scenario }}
+            </div>
+
+            <div class="form-field full-width">
+                <label for="{{ form.goal.id_for_label }}">Primary Objective</label>
+                {{ form.goal }}
+            </div>
+
+            <div class="form-field full-width">
+                <label for="{{ form.constraints.id_for_label }}">System Constraints</label>
+                {{ form.constraints }}
+            </div>
+
+            <div class="form-field full-width">
+                <label for="{{ form.expected_output.id_for_label }}">Expected Output</label>
+                {{ form.expected_output }}
+                <span class="field-hint">Define the expected result for this challenge (optional).</span>
+            </div>
+
+            <div class="form-field-checkbox">
+                <label class="toggle-container">
+                    {{ form.is_active }}
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-text">Deploy Mission (Active)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-action-bar">
+            <a href="{% url 'admin_challenge_list' %}" class="btn-link-cancel">Discard Changes</a>
+            <button type="submit" class="btn-primary-action">
+                {% if mode == "create" %}Initialize Challenge{% else %}Commit Changes{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

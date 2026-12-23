@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ challenge.title }} | Prompt Odyssey</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/Challenges/details.css' %}">
+</head>
+
+<body>
+
+    {% if messages %}
+    <div class="toast-container">
+        {% for message in messages %}
+        <div class="toast-alert {{ message.tags }}">
+            <span class="toast-icon">🚀</span>
+            <span class="toast-text">{{ message }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <nav class="workspace-nav">
+        <div class="nav-left">
+            <a href="{% url 'challenge_list' %}" class="back-link">← ARENA</a>
+            <span class="nav-sep">/</span>
+            <span class="mission-title">{{ challenge.title }}</span>
+        </div>
+        <div class="nav-right">
+            <div class="timer-display">
+                <span class="t-label">SESSION_WINDOW</span>
+                <span class="t-time">23:59:59</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="workspace-main">
+
+        <aside class="briefing-column">
+            <div class="briefing-inner">
+                <div class="badge-row">
+                    <span class="badge diff">{{ challenge.difficulty|upper }}</span>
+                    <span class="badge xp">+{{ challenge.xp_reward }} XP</span>
+                </div>
+
+                <section class="info-segment">
+                    <label>The Scenario</label>
+                    <p>{{ challenge.scenario }}</p>
+                </section>
+
+                <section class="info-segment">
+                    <label>The Goal</label>
+                    <p>{{ challenge.goal }}</p>
+                </section>
+
+                <section class="info-segment constraints-box">
+                    <label>System Constraints</label>
+                    <div class="constraints-data">
+                        {{ challenge.constraints }}
+                    </div>
+                </section>
+
+                {% if challenge.expected_output %}
+                <section class="info-segment">
+                    <label>Expected Output</label>
+                    <p>{{ challenge.expected_output }}</p>
+                </section>
+                {% endif %}
+
+                {% if submission %}
+                <section class="mission-result-card">
+                    <div class="result-header">
+                        <label>AI_MENTOR_FEEDBACK</label>
+                        <div class="score-pill">{{ submission.score }} / 50</div>
+                    </div>
+                    <p class="feedback-text">{{ submission.feedback }}</p>
+                </section>
+                {% endif %}
+            </div>
+        </aside>
+
+        <section class="terminal-column">
+
+            <form method="POST" action="" id="missionForm" class="editor-shell">
+                {% csrf_token %}
+                <div class="shell-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <div class="tab">PROMPT_SEQUENCE.SH</div>
+                </div>
+                <div class="editor-body">
+                    <textarea name="user_prompt" id="user_prompt" placeholder=">>> Initialize prompt sequence..."
+                        spellcheck="false" required></textarea>
+                </div>
+                <footer class="shell-footer">
+                    <div id="char-counter">0 chars</div>
+                    <div class="action-row">
+                        <button type="button" id="testPromptBtn" class="btn-ping">📡 PING PREVIEW</button>
+                        <button type="submit" id="submitBtn" class="btn-execute" disabled>EXECUTE MISSION 🚀</button>
+                    </div>
+                </footer>
+            </form>
+
+            <div class="preview-shell">
+                <div class="shell-header">
+                    <div class="tab">AI_OUTPUT_STREAM</div>
+                    <div class="status-pill" id="ai-status">READY</div>
+                </div>
+                <div class="preview-body">
+                    <pre id="aiOutputText">Awaiting signal execution...</pre>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const promptInput = document.getElementById("user_prompt");
+            const submitBtn = document.getElementById("submitBtn");
+            const charCount = document.getElementById("char-counter");
+            const testBtn = document.getElementById("testPromptBtn");
+            const outputText = document.getElementById("aiOutputText");
+            const statusPill = document.getElementById("ai-status");
+
+            // Character count & Submit Unlock
+            promptInput.addEventListener("input", () => {
+                const val = promptInput.value.trim();
+                charCount.textContent = `${val.length} chars`;
+                submitBtn.disabled = val.length === 0;
+            });
+
+            // AI Preview Logic
+            testBtn.addEventListener("click", async () => {
+                const promptValue = promptInput.value.trim();
+                if (!promptValue) return;
+
+                statusPill.textContent = "THINKING...";
+                statusPill.style.background = "rgba(251, 191, 36, 0.2)";
+                statusPill.style.color = "#fbbf24";
+                outputText.textContent = ">>> SYNCHRONIZING WITH AI CORE...";
+
+                try {
+                    const response = await fetch("{% url 'ai_preview' %}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+                        },
+                        body: new URLSearchParams({ prompt: promptValue })
+                    });
+                    const data = await response.json();
+
+                    statusPill.textContent = "RECEIVED";
+                    statusPill.style.background = "rgba(34, 197, 94, 0.2)";
+                    statusPill.style.color = "#22c55e";
+                    outputText.textContent = data.output;
+                } catch (e) {
+                    statusPill.textContent = "ERROR";
+                    statusPill.style.background = "rgba(239, 68, 68, 0.2)";
+                    statusPill.style.color = "#ef4444";
+                    outputText.textContent = "❌ CONNECTION FAILURE.";
+                }
+            });
+
+            // Auto-hide Toasts
+            setTimeout(() => {
+                const toasts = document.querySelectorAll('.toast-alert');
+                toasts.forEach(t => t.style.display = 'none');
+            }, 3500);
+        });
+    </script>
+</body>
+
+</html>

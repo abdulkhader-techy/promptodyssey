@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Panel | Prompt Odyssey{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/challenges/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+    
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+    <div class="aurora-bg-2"></div>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+        PO<span class="brand-tag">•ADMIN</span>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{% url 'admin_dashboard' %}" 
+           class="nav-item {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+            <span class="nav-icon">📊</span> Dashboard
+        </a>
+        
+        <a href="{% url 'admin_challenge_list' %}" 
+           class="nav-item {% if request.resolver_match.url_name == 'admin_challenge_list' %}active{% endif %}">
+            <span class="nav-icon">⚔️</span> Challenges
+        </a>
+        
+        <a href="{% url 'admin_submission_list' %}" 
+           class="nav-item {% if request.resolver_match.url_name == 'admin_submission_list' %}active{% endif %}">
+            <span class="nav-icon">📝</span> Submissions
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="{% url 'dashboard' %}" class="exit-admin">
+            <span class="exit-icon">←</span> Exit Admin
+        </a>
+    </div>
+</aside>
+
+        <main class="admin-main">
+            <header class="admin-top-hud">
+                <div class="hud-path">
+                    SYSTEM / <span class="active-path">{% block page_title %}ROOT{% endblock %}</span>
+                </div>
+                <div class="system-status">
+                    <span class="status-dot"></span> ENCRYPTED_SESSION
+                </div>
+            </header>
+
+            <div class="admin-content-inner">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

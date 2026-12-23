@@ -1,0 +1,385 @@
+/* --- ROOT & CORE --- */
+:root {
+    --sidebar-width: 260px;
+    --glass: rgba(255, 255, 255, 0.45);
+    --accent: #6366f1;
+    --deep-navy: #0f172a;
+    --text-muted: #94a3b8;
+}
+
+body {
+    font-size: 14px;
+    background-color: #f8fafc;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--deep-navy);
+    border-radius: 24px;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.sidebar-brand {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 3.5rem;
+    text-align: center;
+    letter-spacing: -1px;
+}
+
+.nav-links { flex-grow: 1; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+.nav-item.active {
+    background: var(--accent);
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+.nav-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.05);
+    margin: 1.5rem 0;
+}
+
+.logout-btn {
+    color: #f87171;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* --- MAIN LAYOUT --- */
+.dashboard-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.welcome-text h1 {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--deep-navy);
+}
+
+.welcome-text p {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.user-gradient {
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rank-badge {
+    background: var(--deep-navy);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.avatar {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    border: 2px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* --- THE GRID --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.grid-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+/* --- COMPACT HERO CARD --- */
+.active-challenge-hero {
+    grid-column: span 2;
+    background: var(--deep-navy);
+    background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+    color: white;
+    padding: 2rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.active-challenge-hero .label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.active-challenge-hero h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 12px 0;
+    letter-spacing: -0.5px;
+}
+
+.active-challenge-hero p {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    max-width: 360px;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.btn-main {
+    background: white;
+    color: var(--deep-navy);
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* --- STATS HUD CARDS --- */
+.stats-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stats-card h3 {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.stats-card .stat-value {
+    font-family: 'Fira Code', monospace;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--deep-navy);
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.stat-meta {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+/* --- ACTIVITY FEED (RESTORED STYLE) --- */
+.activity-feed.full-width {
+    grid-column: span 3;
+}
+
+.feed-header h3 { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background: rgba(255,255,255,0.4);
+    border-radius: 16px;
+    margin-top: 10px;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.history-main { display: flex; align-items: center; gap: 15px; }
+.mission-name { font-weight: 800; color: var(--deep-navy); }
+.mission-id { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--text-muted); }
+
+.history-meta { display: flex; gap: 30px; }
+.meta-label { font-size: 0.6rem; font-weight: 800; color: var(--text-muted); display: block; }
+.meta-value { font-family: 'Fira Code', monospace; font-size: 0.8rem; font-weight: 700; }
+
+/* Visual Orb */
+.floating-orb {
+    width: 140px; height: 140px;
+    background: var(--accent);
+    filter: blur(40px);
+    opacity: 0.3;
+    position: absolute;
+    right: -20px; top: -20px;
+}
+
+/* --- ACTIVITY FEED CONTAINER --- */
+.activity-feed.full-width {
+    grid-column: span 3;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.feed-header h3 {
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #0f172a;
+}
+
+.header-status {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #10b981;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator {
+    width: 6px; height: 6px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+}
+
+/* --- LOG ROWS --- */
+.history-list { list-style: none; padding: 0; }
+
+.history-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    border-radius: 18px;
+    margin-bottom: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.history-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    border-color: #6366f1;
+}
+
+.row-main { display: flex; align-items: center; gap: 20px; flex: 1.5; }
+
+.status-dot.success { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
+
+.mission-name { display: block; font-weight: 800; font-size: 1rem; color: #0f172a; }
+.mission-id { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: #94a3b8; }
+
+.row-stats { display: flex; gap: 50px; flex: 2; justify-content: center; }
+
+.stat-group { display: flex; flex-direction: column; }
+.stat-label { font-size: 0.6rem; font-weight: 800; color: #94a3b8; letter-spacing: 1px; }
+.stat-data { font-family: 'Fira Code', monospace; font-size: 0.85rem; font-weight: 700; color: #0f172a; }
+
+/* --- THE INSPECT BUTTON --- */
+.row-action { flex: 1; text-align: right; }
+
+.btn-inspect {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    background: #0f172a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.btn-inspect:hover {
+    background: #6366f1;
+    transform: translateX(3px);
+    box-shadow: 0 8px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn-arrow { transition: transform 0.2s; }
+.btn-inspect:hover .btn-arrow { transform: translateX(4px); }

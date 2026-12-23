@@ -1,0 +1,203 @@
+{% extends "adminpanel/base.html" %}
+{% load static %}
+
+{% block title %}Manage Challenges | Root Access{% endblock %}
+{% block page_title %}DATABASE / MISSIONS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/challenges.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="section-header-hud">
+    <div class="header-info">
+        <h1>Challenge Management</h1>
+        <p>Operational control for mission deployment and configuration.</p>
+    </div>
+    <div class="header-actions">
+        <a href="{% url 'admin_challenge_create' %}" class="btn-create-mission">
+            <span class="plus-icon">+</span> Initialize New Mission
+        </a>
+    </div>
+</header>
+
+<div class="data-pane-card">
+    <div class="table-scroller">
+        <table class="control-table">
+            <thead>
+                <tr>
+                    <th>MISSION_TITLE</th>
+                    <th>COMPLEXITY</th>
+                    <th>XP_YIELD</th>
+                    <th>DEPLOYMENT_STATUS</th>
+                    <th>OPERATIONS</th>
+                    <th>TODAYS_MISSION</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for challenge in challenges %}
+                <tr data-id="{{ challenge.id }}">
+                    <td class="mission-name-cell">
+                        <strong>{{ challenge.title }}</strong>
+                        <span class="sub-id">ID: #{{ challenge.id }}</span>
+                    </td>
+                    <td>
+                        <span class="diff-chip {{ challenge.difficulty|lower }}">
+                            {{ challenge.difficulty|upper }}
+                        </span>
+                    </td>
+                    <td class="mono-text">{{ challenge.xp_reward }}</td>
+                    <td>
+                        <div class="status-toggle-box">
+                            <label class="ios-switch">
+                                <input 
+                                    type="checkbox" 
+                                    {% if challenge.is_active %}checked{% endif %}
+                                    onchange="toggleChallenge({{ challenge.id }}, this)"
+                                >
+                                <span class="ios-slider"></span>
+                            </label>
+                            <span class="status-label">{% if challenge.is_active %}ACTIVE{% else %}STAGED{% endif %}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-cluster">
+                            <a href="{% url 'admin_challenge_edit' challenge.id %}" class="btn-iconic edit" title="Modify">✎</a>
+                            <a href="{% url 'admin_delete_challenge' challenge.id %}" class="btn-iconic delete" title="Decommission">🗑</a>
+                        </div>
+                    </td>
+                    <td>
+                        <label class="ios-switch today-switch">
+                            <input type="checkbox"
+                                {% if challenge.is_today %}checked{% endif %}
+                                onchange="setTodayMission({{ challenge.id }}, this)">
+                            <span class="ios-slider"></span>
+                        </label>
+                        <span class="status-label">
+                            {% if challenge.is_today %}TODAY{% else %}—{% endif %}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr class="empty-row">
+                    <td colspan="5">
+                        <div class="empty-state-msg">
+                            <span class="icon">🛰️</span>
+                            <p>No missions found in the current sector.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+<script>
+function toggleChallenge(challengeId, checkbox) {
+    const statusBox = checkbox.closest('.status-toggle-box');
+    const label = statusBox.querySelector('.status-label');
+    
+    // Determine the state for the toast
+    const isNowActive = checkbox.checked;
+    const stateLabel = isNowActive ? "ACTIVE" : "STAGED";
+    const toastMsg = isNowActive ? "Mission Deployed: System Active" : "Mission Staged: Operational Standby";
+
+    // 1. Update the local UI immediately
+    label.textContent = stateLabel;
+    
+    // 2. Trigger the Toast immediately (Optimistic UI)
+    showToast(toastMsg, "success");
+
+    fetch(`/admin-dash/challenges/${challengeId}/toggle/`, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}",
+            "Content-Type": "application/json"
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.success) {
+            // Rollback UI if the server says no
+            checkbox.checked = !isNowActive;
+            label.textContent = checkbox.checked ? "ACTIVE" : "STAGED";
+            showToast("Protocol Denied: System Integrity Failure", "error");
+        }
+    })
+    .catch(() => {
+        // Rollback UI on network failure
+        checkbox.checked = !isNowActive;
+        label.textContent = checkbox.checked ? "ACTIVE" : "STAGED";
+        showToast("Network Link Severed: Update Aborted", "error");
+    });
+}
+</script>
+
+<script>
+function setTodayMission(challengeId, checkbox) {
+    fetch(`/admin-dash/challenges/${challengeId}/set-today/`, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}"
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.success) {
+            checkbox.checked = false;
+            showToast("Failed to update Today's Mission", "error");
+            return;
+        }
+
+        // ✅ Uncheck ONLY other today switches
+        document.querySelectorAll(".today-switch input").forEach(cb => {
+            cb.checked = false;
+            cb.closest("td").querySelector(".status-label").textContent = "—";
+        });
+
+        checkbox.checked = true;
+        checkbox.closest("td").querySelector(".status-label").textContent = "TODAY";
+    
+        showToast("Today's Mission updated", "success");
+    })
+    .catch(() => {
+        checkbox.checked = false;
+        showToast("Network error", "error");
+    });
+}
+
+function showToast(message, type = "success") {
+    // 1. Create or find container
+    let container = document.getElementById('toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        document.body.appendChild(container);
+    }
+
+    // 2. Build the toast element
+    const toast = document.createElement('div');
+    toast.className = `toast-box ${type}`;
+    
+    // Add a technical icon based on type
+    const icon = type === 'success' ? '✓' : '⚠';
+    toast.innerHTML = `<span>${icon}</span> ${message}`;
+
+    container.appendChild(toast);
+
+    // 3. Auto-remove after 4 seconds
+    setTimeout(() => {
+        toast.classList.add('fade-out');
+        setTimeout(() => toast.remove(), 400);
+    }, 4000);
+}
+
+</script>
+
+
+
+{% endblock %}

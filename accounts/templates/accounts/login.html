@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialize Session | Prompt Odyssey</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/accounts/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/public/toast.css' %}">
+</head>
+<body>
+
+    <div class="aurora-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <a href="index.html" class="brand-logo">PO</a>
+
+    <div class="interface-wrapper">
+        <form class="prompt-card" id="loginForm" method='POST' action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+            <!-- System Greeting -->
+            <div class="card-header">
+                <div class="ai-avatar">AI</div>
+                <div class="system-msg" id="aiMessage">
+                    Welcome back, Engineer. Please complete the prompt below to initialize your session.
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="prompt-sentence">
+                    <span class="highlight-text">Run authentication for user</span>
+                    
+                    <div class="inline-input-container">
+                        <input type="text" class="inline-input" placeholder="name@email.com" id="email" name='username' required autocomplete="email">
+                        <span class="input-label">Username</span>
+                    </div>
+                    
+                    <span class="highlight-text">using access key</span>
+                    
+                    <div class="inline-input-container">
+                        <input type="password" class="inline-input" placeholder="••••••••" id="password" name='password' required>
+                        <span class="input-label">Password</span>
+                    </div>
+
+                    <span class="highlight-text">.</span>
+                </div>
+
+                <button type="submit" class="generate-btn" id="submitBtn">
+                    <span>Generate Session</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+
+            <div class="card-footer">
+                <div id="statusText"><span class="status-dot"></span> System Ready</div>
+                <div class="token-count">0 Tokens</div>
+            </div>
+        </form>
+
+        <div class="auth-links">
+            <a href="#">Forgot Password?</a>
+            <a href="{% url 'register' %}">Create Account</a>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        const djangoMessages = [
+            {% for message in messages %}
+                {
+                    text: "{{ message|escapejs }}",
+                    level: "{{ message.tags }}"
+                },
+            {% endfor %}
+        ];
+    </script>
+
+    <script>
+        const container = document.getElementById('toast-container');
+
+        djangoMessages.forEach(msg => {
+            const toast = document.createElement('div');
+            toast.className = `toast ${msg.level}`;
+            toast.textContent = msg.text;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        });
+    </script>
+
+
+    <script>
+        const emailInput = document.getElementById('email');
+        const passInput = document.getElementById('password');
+        const aiMessage = document.getElementById('aiMessage');
+        const statusText = document.getElementById('statusText');
+        const submitBtn = document.getElementById('submitBtn');
+        const tokenDisplay = document.querySelector('.token-count');
+        
+        // 1. Token Counter Sim logic
+        function updateTokens() {
+            // Rough estimation: 1 word = 1.3 tokens
+            const text = emailInput.value + passInput.value;
+            const count = Math.ceil(text.length / 3); 
+            tokenDisplay.textContent = `${count} Tokens`;
+        }
+
+        emailInput.addEventListener('input', updateTokens);
+        passInput.addEventListener('input', updateTokens);
+
+        // 2. Friendly AI Feedback on interaction
+        emailInput.addEventListener('focus', () => {
+            aiMessage.innerText = "Listening... waiting for user identity.";
+            statusText.innerHTML = '<span class="status-dot" style="background:#fbbf24"></span> Input Active';
+        });
+
+        passInput.addEventListener('focus', () => {
+            aiMessage.innerText = "Secure channel open. Enter access key.";
+        });
+
+        // 3. Submit Animation
+        document.getElementById('loginForm').addEventListener('submit', () => {
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <div style="display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 1s linear infinite;"></div>
+                <span>Processing...</span>
+            `;
+            aiMessage.innerText = "Analyzing credentials in latent space...";
+            
+            // Simulating API Call
+            setTimeout(() => {
+                // Success State
+                aiMessage.innerText = "Identity verified. Welcome back.";
+                aiMessage.style.color = "#10b981";
+                statusText.innerHTML = '<span class="status-dot"></span> Session Active';
+                submitBtn.innerHTML = "Access Granted";
+                submitBtn.style.background = "#10b981";
+                
+                // Redirect simulation
+                
+            }, 1500);
+        });
+
+        // Simple spin animation for the button via JS injection
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes spin { to { transform: rotate(360deg); } }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>

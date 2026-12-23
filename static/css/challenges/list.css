@@ -1,0 +1,458 @@
+/* --- ARENA HEADER --- */
+.arena-header {
+    padding: 4rem 0 1rem;
+    /* Reduced bottom padding */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1rem;
+}
+
+
+.arena-title h1 {
+    font-size: 3.5rem;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #0f172a 0%, #6366f1 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    /* Spacing between buttons */
+    align-items: center;
+}
+
+
+/* --- FILTER TOGGLE BUTTON --- */
+.btn-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    /* Match Return Button Size */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    /* Match Return Button Font */
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.btn-filter-toggle:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+    color: #0f172a;
+}
+
+.btn-filter-toggle.active {
+    background: #0f172a;
+    color: white;
+    border-color: #0f172a;
+}
+
+.btn-filter-toggle .arrow {
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+}
+
+/* --- FILTER PANEL (COLLAPSIBLE) --- */
+.arena-filter-bar {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Existing Styles */
+    display: flex;
+    gap: 3rem;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 0;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    margin-bottom: 3rem;
+}
+
+.arena-filter-bar.active {
+    max-height: 200px;
+    /* Adjust based on content */
+    opacity: 1;
+    transform: translateY(0);
+    padding: 25px 30px;
+    /* Reveal padding only when open */
+    margin-top: 10px;
+}
+
+.arena-title p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* --- SORT CONTROLS --- */
+.arena-controls {
+    display: flex;
+    gap: 2rem;
+}
+
+.control-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.sort-buttons {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 0.4rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.sort-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.sort-link.active {
+    background: white;
+    color: #6366f1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- CHALLENGE GRID --- */
+.challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+    padding-bottom: 5rem;
+}
+
+.mission-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 24px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.mission-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px -12px rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Difficulty Indicators */
+.difficulty-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+}
+
+/* Difficulty Colors */
+.easy .difficulty-tag {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.medium .difficulty-tag {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.hard .difficulty-tag {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.xp-tag {
+    font-family: monospace;
+    font-weight: 700;
+    color: #6366f1;
+    font-size: 0.9rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.card-body h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-main);
+}
+
+.card-body p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 1.5rem;
+}
+
+.date-added {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-enter {
+    text-decoration: none;
+    color: #6366f1;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: gap 0.2s;
+}
+
+.btn-enter:hover .arrow {
+    margin-left: 5px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 8rem 0;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+.btn-dashboard-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 50px;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.btn-dashboard-return:hover {
+    background: #0f172a;
+    color: white;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .arena-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .arena-title h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* --- THE TODAY BADGE (POP-OUT STYLE) --- */
+.today-badge {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    color: white;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.6rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 50px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    /* Hardware Glow Effect */
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    /* Animation to draw the eye */
+    animation: badgePulse 2.5s infinite ease-in-out;
+    cursor: default;
+    user-select: none;
+}
+
+/* Sublte Breathing Animation */
+@keyframes badgePulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+        filter: brightness(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+        filter: brightness(1);
+    }
+}
+
+/* Ensure the XP tag is subtle when Today is present */
+.xp-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #94a3b8;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+/* --- PRIORITY MISSION CARD (THE STAND-OUT) --- */
+.mission-card.priority-mission {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid rgba(99, 102, 241, 0.5);
+    transform: scale(1.02);
+    /* Slightly larger to show importance */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15),
+        0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+/* Change text colors for the dark background */
+.mission-card.priority-mission h3 {
+    color: #ffffff;
+}
+
+.mission-card.priority-mission p {
+    color: #94a3b8;
+}
+
+.mission-card.priority-mission .date-added {
+    color: #64748b;
+}
+
+/* Interactive Scanning Light (The "Secret Sauce") */
+.mission-card.priority-mission::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right,
+            transparent,
+            rgba(99, 102, 241, 0.05),
+            transparent);
+    transform: skewX(-25deg);
+    animation: sweep 4s infinite;
+}
+
+@keyframes sweep {
+    0% {
+        left: -100%;
+    }
+
+    50% {
+        left: 150%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
+
+/* Adjust the Enter Button for the Dark Card */
+/* --- THE FIXED PRIORITY BUTTON --- */
+.mission-card.priority-mission .btn-enter {
+    background: #ffffff;
+    /* Stark white for maximum contrast */
+    color: #0f172a;
+    /* Deep navy text to match card background */
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.mission-card.priority-mission .btn-enter .arrow {
+    transition: transform 0.3s ease;
+}
+
+/* Hover State: The "Glow" Mode */
+.mission-card.priority-mission .btn-enter:hover {
+    background: #6366f1;
+    /* Swaps to brand indigo */
+    color: #ffffff;
+    /* Text goes white */
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+.mission-card.priority-mission .btn-enter:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* Ensure the card footer has proper spacing for the button */
+.mission-card.priority-mission .card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

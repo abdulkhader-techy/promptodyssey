@@ -1,0 +1,83 @@
+{% extends "adminpanel/base.html" %}
+{% load static %}
+
+{% block title %}Leaderboard | Root Access{% endblock %}
+{% block page_title %}ANALYTICS / GLOBAL_INDEX{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/leaderboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="section-header-hud">
+    <div class="header-info">
+        <h1>Global Leaderboard</h1>
+        <p>Ranking neural architects by prompt precision and validation history.</p>
+    </div>
+</header>
+
+<div class="data-pane-card">
+    <div class="table-container">
+        <table class="control-table">
+            <thead>
+                <tr>
+                    <th>RANK</th>
+                    <th>ARCHITECT</th>
+                    <th>PRECISION_AVG</th>
+                    <th>TOTAL_EX</th>
+                    <th>APPROVED</th>
+                    <th>FLAGGED</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in leaderboard %}
+                <tr class="rank-row">
+                    <td class="rank-cell">
+                        <span class="rank-badge">#{{ forloop.counter }}</span>
+                    </td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar-hex">{{ row.user__username|slice:":1"|upper }}</div>
+                            <div class="user-info">
+                                <strong>{{ row.user__username }}</strong>
+                                <span class="sub-text">Active System User</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="precision-gauge">
+                            <span class="mono-font">{{ row.avg_score|floatformat:2 }}</span>
+                            <div class="mini-bar-bg">
+                                <div class="mini-bar-fill" style="width: {% widthratio row.avg_score 50 100 %}%;"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="mono-font">{{ row.total_submissions }}</td>
+                    <td>
+                        <div class="status-indicator status-good">
+                            <span class="dot"></span>
+                            {{ row.approved_count }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="status-indicator status-warn">
+                            <span class="dot"></span>
+                            {{ row.flagged_count }}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        <div class="empty-msg">
+                            <span class="icon">🛰️</span>
+                            <p>No architecture telemetry detected in the current cycle.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

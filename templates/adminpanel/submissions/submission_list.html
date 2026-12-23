@@ -1,0 +1,127 @@
+{% extends "adminpanel/base.html" %}
+{% load static %}
+
+{% block title %}Submission Logs | Root Access{% endblock %}
+{% block page_title %}DATABASE / EXECUTION_LOGS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin/submissions.css' %}">
+{% endblock %}
+
+{% block content %}
+<header class="section-header-hud">
+    <div class="header-info">
+        <h1>Submission Analysis</h1>
+        <p>Telemetry data for all neural prompt executions across the network.</p>
+    </div>
+    <div class="header-stats">
+        <div class="mini-stat">
+            <span class="label">TOTAL_LOGS</span>
+            <span class="value">{{ submissions.count }}</span>
+        </div>
+    </div>
+</header>
+
+<form method="get" class="filter-bar-glass">
+    <div class="search-input-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input
+            type="text"
+            name="q"
+            placeholder="Filter by Architect or Mission..."
+            value="{{ request.GET.q|default:'' }}"
+        >
+    </div>
+
+    <div class="filter-actions">
+        <select name="difficulty" class="hud-select">
+            <option value="">All Complexity</option>
+            <option value="easy" {% if request.GET.difficulty == 'easy' %}selected{% endif %}>Easy</option>
+            <option value="medium" {% if request.GET.difficulty == 'medium' %}selected{% endif %}>Medium</option>
+            <option value="hard" {% if request.GET.difficulty == 'hard' %}selected{% endif %}>Hard</option>
+        </select>
+
+        <button type="submit" class="btn-export">
+            Apply Filters
+        </button>
+    </div>
+</form>
+
+
+
+<div class="data-pane-card">
+    <div class="table-container">
+        <table class="control-table">
+            <thead>
+                <tr>
+                    <th>TIMESTAMP</th>
+                    <th>ARCHITECT</th>
+                    <th>MISSION_TARGET</th>
+                    <th>PRECISION_SCORE</th>
+                    <th>OPERATIONS</th>
+                </tr>
+            </thead>
+            <tbody id="submissionTable">
+                {% for sub in submissions %}
+                <tr class="log-row">
+                    <td class="mono-font date-cell">
+                        <span class="date">{{ sub.created_at|date:"Y-m-d" }}</span>
+                        <span class="time">{{ sub.created_at|date:"H:i:s" }}</span>
+                    </td>
+                    <td>
+                        <div class="user-identity">
+                            <div class="user-avatar-hex">{{ sub.user.username|slice:":1"|upper }}</div>
+                            <div class="user-info">
+                                <strong>{{ sub.user.username }}</strong>
+                                <span class="sub-text">{{ sub.user.email|truncatechars:20 }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="mission-cell">
+                            <span class="mission-title">{{ sub.challenge.title }}</span>
+                            <span class="diff-tag {{ sub.challenge.difficulty|lower }}">{{ sub.challenge.difficulty|upper }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="accuracy-metric">
+                            <div class="metric-header">
+                                <span class="percentage">{{ sub.score|default:"0" }}/50</span>
+                                <span class="label">ACCURACY</span>
+                            </div>
+                            <div class="gauge-track">
+                                <div class="gauge-fill {% if sub.score > 40 %}high{% elif sub.score > 25 %}mid{% else %}low{% endif %}" 
+                                     style="width: {% widthratio sub.score 50 100 %}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="action-cluster">
+                            <a href="{% url 'admin_submission_detail' sub.id %}" class="btn-inspect" title="Deep Inspection">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                Inspect
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        <div class="empty-msg">
+                            <span class="icon">📡</span>
+                            <p>No telemetry data found in the current buffer.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
